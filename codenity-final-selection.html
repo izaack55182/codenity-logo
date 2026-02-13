@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Selección Final</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #888;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 60px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .option {
+            border: 2px solid #222;
+            border-radius: 16px;
+            padding: 50px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #555;
+            transform: translateY(-5px);
+        }
+
+        .option-number {
+            color: #666;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .icon {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 40px;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .logo-subtext {
+            color: #888;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        .pros {
+            color: #4CAF50;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Codenity Stack - Selección Final</h1>
+        <p class="subtitle">Las mejores opciones de triángulos y formas angulares</p>
+        
+        <div class="options-grid">
+            
+            <!-- Opción 1: Dos triángulos superpuestos -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 1</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 38 40 L 58 60 L 38 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 58 45 L 78 65 L 58 80" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Dos formas angulares en movimiento progresivo</div>
+                <div class="pros">✓ Dinámico ✓ Simple ✓ Memorable</div>
+            </div>
+
+            <!-- Opción 2: Tres ángulos en secuencia -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 2</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 30 45 L 45 60 L 30 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 52 45 L 67 60 L 52 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 74 45 L 89 60 L 74 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Tres capas que representan el stack literal</div>
+                <div class="pros">✓ Representa "stack" ✓ Limpio ✓ Equilibrado</div>
+            </div>
+
+            <!-- Opción 3: Ángulos en espejo -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 3</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 35 50 L 55 40 L 55 70" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 85 50 L 65 40 L 65 70" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Simetría angular que sugiere estructura sólida</div>
+                <div class="pros">✓ Simétrico ✓ Fuerte ✓ Único</div>
+            </div>
+
+            <!-- Opción 4: Forma en Z angular -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 4</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 35 45 L 70 45 L 50 75 L 85 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Flujo continuo en zigzag, muy minimalista</div>
+                <div class="pros">✓ Ultra simple ✓ Fluido ✓ Moderno</div>
+            </div>
+
+            <!-- Opción 5: Ángulos desplazados con ritmo -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 5</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 50 L 60 60 L 40 70" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 65 45 L 80 55 L 65 65" stroke="#fff" stroke-width="3" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Dos formas con tamaños diferentes en ritmo</div>
+                <div class="pros">✓ Dinámico ✓ Interesante ✓ Profundidad</div>
+            </div>
+
+            <!-- Opción 6: Rombo simple -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 6</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 60 35 L 80 55 L 60 75 L 40 55 Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Rombo puro y geométrico, súper limpio</div>
+                <div class="pros">✓ Icónico ✓ Perfecto ✓ Escalable</div>
+            </div>
+
+            <!-- Opción 7: Triángulo con línea -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 7</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 45 75 L 60 40 L 75 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 52 60 L 68 60" stroke="#fff" stroke-width="3.5" stroke-linecap="square"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Triángulo con capa interna, sugiere estructura</div>
+                <div class="pros">✓ Estructurado ✓ Simple ✓ Claro</div>
+            </div>
+
+            <!-- Opción 8: Dos ángulos separados (espejo) -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 8</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 45 L 55 60 L 40 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                        <path d="M 80 45 L 65 60 L 80 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Brackets angulares, estilo código</div>
+                <div class="pros">✓ Relacionado a código ✓ Balanceado ✓ Tech</div>
+            </div>
+
+            <!-- Opción 9: Forma N angular -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 9</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 75 L 40 45 L 70 75 L 70 45" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Forma N con diagonal fuerte</div>
+                <div class="pros">✓ Energético ✓ Direccional ✓ Distintivo</div>
+            </div>
+
+            <!-- Opción 10: Flecha minimalista -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 10</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 30 60 L 70 60" stroke="#fff" stroke-width="3.5" stroke-linecap="square"/>
+                        <path d="M 55 45 L 70 60 L 55 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Flecha simple, dirección y progreso claro</div>
+                <div class="pros">✓ Direccional ✓ Universal ✓ Claro</div>
+            </div>
+
+            <!-- Opción 11: Forma angular asimétrica -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 11</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 50 L 60 40 L 75 60 L 55 75" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Forma irregular continua, muy única</div>
+                <div class="pros">✓ Único ✓ Memorable ✓ Abstracto</div>
+            </div>
+
+            <!-- Opción 12: Escalera angular -->
+            <div class="option">
+                <div class="option-number">OPCIÓN 12</div>
+                <div class="icon">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 35 65 L 50 65 L 50 50 L 70 50 L 70 35" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter" fill="none"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Codenity Stack</div>
+                <div class="logo-subtext">DEVELOPMENT FRAMEWORK</div>
+                <div class="description">Escalones ascendentes, crecimiento</div>
+                <div class="pros">✓ Progreso ✓ Ascendente ✓ Limpio</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Iconos y Logos Finales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .card-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .icon-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            min-height: 150px;
+        }
+
+        .icon-preview img {
+            max-width: 100px;
+            height: auto;
+        }
+
+        .bg-white {
+            background: #f5f5f5;
+        }
+
+        .bg-black {
+            background: #000;
+        }
+
+        .bg-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+        }
+
+        .info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .full-logo-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .full-logo-preview img {
+            max-width: 400px;
+            height: auto;
+        }
+
+        .specs {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .specs h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .specs-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .specs-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .specs-value {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">Codenity Stack</h1>
+            <p class="subtitle">Iconos y Logos Finales - Plus Jakarta Sans • Texto Grande • Espaciado Compacto</p>
+        </header>
+
+        <!-- Logo Completo -->
+        <section class="section">
+            <h2 class="section-title">📦 Logo Completo con Texto</h2>
+            <div class="grid">
+
+                <!-- Logo Dinámico -->
+                <div class="card">
+                    <div class="card-label">Logo Dinámico (currentColor)</div>
+                    <div class="full-logo-preview bg-gradient">
+                        <img src="codenity-full-logo-jakarta.svg" alt="Codenity Stack Logo Completo" style="filter: invert(1);">
+                    </div>
+                    <a href="codenity-full-logo-jakarta.svg" download class="download-btn">⬇️ Descargar codenity-full-logo-jakarta.svg</a>
+                    <div class="info">
+                        • currentColor para Tailwind CSS<br>
+                        • Texto más grande (42px/16px)<br>
+                        • Espaciado reducido (gap: 10px)<br>
+                        • Ideal para componentes
+                    </div>
+                </div>
+
+                <!-- Logo Modo Oscuro -->
+                <div class="card">
+                    <div class="card-label">Logo para Modo Oscuro (Dark Mode)</div>
+                    <div class="full-logo-preview bg-black">
+                        <img src="codenity-logo-dark.svg" alt="Codenity Stack Logo Dark">
+                    </div>
+                    <a href="codenity-logo-dark.svg" download class="download-btn">⬇️ Descargar codenity-logo-dark.svg</a>
+                    <div class="info">
+                        • Blanco fijo (#ffffff)<br>
+                        • Texto más grande (42px/16px)<br>
+                        • Para fondos oscuros/negros<br>
+                        • Headers dark mode
+                    </div>
+                </div>
+
+                <!-- Logo Modo Claro -->
+                <div class="card">
+                    <div class="card-label">Logo para Modo Claro (Light Mode)</div>
+                    <div class="full-logo-preview bg-white">
+                        <img src="codenity-logo-light.svg" alt="Codenity Stack Logo Light">
+                    </div>
+                    <a href="codenity-logo-light.svg" download class="download-btn">⬇️ Descargar codenity-logo-light.svg</a>
+                    <div class="info">
+                        • Negro fijo (#000000)<br>
+                        • Texto más grande (42px/16px)<br>
+                        • Para fondos claros/blancos<br>
+                        • Headers light mode
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Iconos -->
+        <section class="section">
+            <h2 class="section-title">🎯 Iconos de Marca (Solo Logo)</h2>
+            <div class="grid">
+
+        <!-- Iconos -->
+        <section class="section">
+            <h2 class="section-title">🎯 Iconos de Marca (Solo Logo)</h2>
+            <div class="grid">
+
+                <!-- Icono dinámico -->
+                <div class="card">
+                    <div class="card-label">Icono Dinámico (currentColor)</div>
+                    <div class="icon-preview bg-gradient">
+                        <img src="codenity-icon.svg" alt="Codenity Icon" style="filter: invert(1);">
+                    </div>
+                    <a href="codenity-icon.svg" download class="download-btn">⬇️ Descargar codenity-icon.svg</a>
+                    <div class="info">
+                        • currentColor para Tailwind CSS<br>
+                        • Se adapta a cualquier color<br>
+                        • Componentes React/Vue<br>
+                        • Fondo transparente
+                    </div>
+                </div>
+
+                <!-- Icono blanco -->
+                <div class="card">
+                    <div class="card-label">Icono Blanco • Fondo Transparente</div>
+                    <div class="icon-preview bg-black">
+                        <img src="codenity-icon-white.svg" alt="Codenity Icon White">
+                    </div>
+                    <a href="codenity-icon-white.svg" download class="download-btn">⬇️ Descargar codenity-icon-white.svg</a>
+                    <div class="info">
+                        • Color blanco (#ffffff)<br>
+                        • Fondo completamente transparente<br>
+                        • Ideal para fondos oscuros/negros<br>
+                        • Web components, Tailwind CSS
+                    </div>
+                </div>
+
+                <!-- Icono negro -->
+                <div class="card">
+                    <div class="card-label">Icono Negro • Fondo Transparente</div>
+                    <div class="icon-preview bg-white">
+                        <img src="codenity-icon-black.svg" alt="Codenity Icon Black">
+                    </div>
+                    <a href="codenity-icon-black.svg" download class="download-btn">⬇️ Descargar codenity-icon-black.svg</a>
+                    <div class="info">
+                        • Color negro (#000000)<br>
+                        • Fondo completamente transparente<br>
+                        • Ideal para fondos claros/blancos<br>
+                        • Web components, Tailwind CSS
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Especificaciones Técnicas -->
+        <section class="section">
+            <div class="specs">
+                <h3>📋 Especificaciones Técnicas</h3>
+                <ul class="specs-list">
+                    <li>
+                        <span class="specs-label">Fuente Principal</span>
+                        <span class="specs-value">Plus Jakarta Sans</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">ViewBox del Icono</span>
+                        <span class="specs-value">0 0 80 80</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">ViewBox del Logo Completo</span>
+                        <span class="specs-value">0 0 340 90</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Tamaño de Texto</span>
+                        <span class="specs-value">52px (Codenity) / 18px (Stack)</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Espaciado Icon-Texto</span>
+                        <span class="specs-value">5px (ultra compacto)</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Stroke Width</span>
+                        <span class="specs-value">6, 6, 4</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Opacidades</span>
+                        <span class="specs-value">1.0, 0.6, 0.4</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Formato</span>
+                        <span class="specs-value">SVG (vectorial escalable)</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Formatos de Icono</span>
+                        <span class="specs-value">currentColor, Blanco, Negro</span>
+                    </li>
+                    <li>
+                        <span class="specs-label">Fondo de Iconos</span>
+                        <span class="specs-value">Transparente (PNG ready)</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Usos Recomendados -->
+        <section class="section">
+            <div class="specs">
+                <h3>💡 Usos Recomendados</h3>
+                <div style="margin-top: 1.5rem; color: #ccc; line-height: 1.8;">
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-full-logo-jakarta.svg (currentColor)</strong></p>
+                    <p style="margin-bottom: 1.5rem; padding-left: 1rem; color: #888;">
+                        → Componentes React/Vue/Svelte<br>
+                        → Integración con Tailwind CSS<br>
+                        → Dark mode automático<br>
+                        → Temas dinámicos
+                    </p>
+
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-logo-dark.svg (modo oscuro)</strong></p>
+                    <p style="margin-bottom: 1.5rem; padding-left: 1rem; color: #888;">
+                        → Headers con fondo negro/oscuro<br>
+                        → Landing pages dark theme<br>
+                        → Documentación dark mode<br>
+                        → Presentaciones sobre fondo oscuro
+                    </p>
+
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-logo-light.svg (modo claro)</strong></p>
+                    <p style="margin-bottom: 1.5rem; padding-left: 1rem; color: #888;">
+                        → Headers con fondo blanco/claro<br>
+                        → Landing pages light theme<br>
+                        → Documentación light mode<br>
+                        → Materiales impresos
+                    </p>
+
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-icon.svg (currentColor)</strong></p>
+                    <p style="margin-bottom: 1.5rem; padding-left: 1rem; color: #888;">
+                        → Componentes React/Vue/Svelte<br>
+                        → Integración con Tailwind CSS<br>
+                        → Dark mode automático<br>
+                        → Temas dinámicos
+                    </p>
+
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-icon-white.svg</strong></p>
+                    <p style="margin-bottom: 1.5rem; padding-left: 1rem; color: #888;">
+                        → Fondos oscuros/negros<br>
+                        → Presentaciones con fondo oscuro<br>
+                        → Dark theme UI<br>
+                        → Logo blanco visible
+                    </p>
+
+                    <p style="margin-bottom: 1rem;"><strong style="color: #fff;">codenity-icon-black.svg</strong></p>
+                    <p style="padding-left: 1rem; color: #888;">
+                        → Fondos claros/blancos<br>
+                        → Presentaciones con fondo claro<br>
+                        → Light theme UI<br>
+                        → Logo negro visible
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

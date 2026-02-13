@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Logo Concepts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fafafa;
+            color: #0a0a0a;
+            padding: 3rem 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-card:hover {
+            border-color: #0a0a0a;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .logo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0a0a0a, #666);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            margin-bottom: 2rem;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0a0a0a;
+        }
+
+        .logo-description {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Logo Styles */
+        .logo {
+            transition: all 0.3s ease;
+        }
+
+        .logo-card:hover .logo {
+            transform: scale(1.05);
+        }
+
+        /* Concept 1: Geometric Code Block */
+        .logo-1 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-1-icon {
+            width: 48px;
+            height: 48px;
+        }
+
+        .logo-1-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .code-bracket {
+            fill: none;
+            stroke: #0a0a0a;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Concept 2: Unity Symbol */
+        .logo-2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-2-icon {
+            width: 56px;
+            height: 56px;
+        }
+
+        .logo-2-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .unity-circle {
+            fill: none;
+            stroke: #0a0a0a;
+            stroke-width: 2.5;
+        }
+
+        .unity-dots {
+            fill: #0a0a0a;
+        }
+
+        /* Concept 3: Hexagonal Grid */
+        .logo-3 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-3-icon {
+            width: 52px;
+            height: 52px;
+        }
+
+        .logo-3-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .hex-line {
+            fill: none;
+            stroke: #0a0a0a;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Concept 4: Abstract C */
+        .logo-4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-4-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-4-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .c-shape {
+            fill: none;
+            stroke: #0a0a0a;
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+
+        /* Concept 5: Minimal Wordmark */
+        .logo-5 {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .logo-5-main {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .logo-5-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+            letter-spacing: 0.02em;
+        }
+
+        /* Concept 6: Node Connection */
+        .logo-6 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-6-icon {
+            width: 54px;
+            height: 54px;
+        }
+
+        .logo-6-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        .node-circle {
+            fill: #0a0a0a;
+        }
+
+        .node-line {
+            stroke: #0a0a0a;
+            stroke-width: 2;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #0a0a0a;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .logo-card:nth-child(1) { animation-delay: 0.1s; }
+        .logo-card:nth-child(2) { animation-delay: 0.2s; }
+        .logo-card:nth-child(3) { animation-delay: 0.3s; }
+        .logo-card:nth-child(4) { animation-delay: 0.4s; }
+        .logo-card:nth-child(5) { animation-delay: 0.5s; }
+        .logo-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Codenity Stack</h1>
+            <p class="subtitle">Conceptos de logo minimalistas y geométricos</p>
+        </header>
+
+        <div class="grid">
+            <!-- Concept 1: Code Brackets -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-1">
+                        <svg class="logo-1-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path class="code-bracket" d="M 16 8 L 8 8 L 8 40 L 16 40" />
+                            <path class="code-bracket" d="M 32 8 L 40 8 L 40 40 L 32 40" />
+                            <circle cx="24" cy="24" r="3" fill="#0a0a0a" />
+                        </svg>
+                        <span class="logo-1-text">Codenity</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Code Brackets</h3>
+                <p class="logo-description">Llaves de código con un punto central que representa la unidad del stack</p>
+            </div>
+
+            <!-- Concept 2: Unity Circles -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-2">
+                        <svg class="logo-2-icon" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="unity-circle" cx="28" cy="28" r="24" />
+                            <circle class="unity-dots" cx="28" cy="14" r="2.5" />
+                            <circle class="unity-dots" cx="38" cy="23" r="2.5" />
+                            <circle class="unity-dots" cx="38" cy="33" r="2.5" />
+                            <circle class="unity-dots" cx="28" cy="42" r="2.5" />
+                            <circle class="unity-dots" cx="18" cy="33" r="2.5" />
+                            <circle class="unity-dots" cx="18" cy="23" r="2.5" />
+                        </svg>
+                        <span class="logo-2-text">CODENITY</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Unity Circle</h3>
+                <p class="logo-description">Círculo con nodos distribuidos simbolizando la conexión de tecnologías</p>
+            </div>
+
+            <!-- Concept 3: Hexagonal -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-3">
+                        <svg class="logo-3-icon" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                            <path class="hex-line" d="M 26 6 L 42 16 L 42 36 L 26 46 L 10 36 L 10 16 Z" />
+                            <path class="hex-line" d="M 26 16 L 26 36" />
+                            <path class="hex-line" d="M 18 21 L 34 31" />
+                            <path class="hex-line" d="M 18 31 L 34 21" />
+                        </svg>
+                        <span class="logo-3-text">Codenity</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Hex Grid</h3>
+                <p class="logo-description">Hexágono con grid interno representando estructura y organización</p>
+            </div>
+
+            <!-- Concept 4: Abstract C -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-4">
+                        <svg class="logo-4-icon" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                            <path class="c-shape" d="M 38 10 A 20 20 0 0 0 12 25 A 20 20 0 0 0 38 40" />
+                            <line x1="25" y1="15" x2="25" y2="35" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+                        <span class="logo-4-text">codenity</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Abstract C</h3>
+                <p class="logo-description">Forma de "C" con línea vertical simbolizando código y construcción</p>
+            </div>
+
+            <!-- Concept 5: Minimal Wordmark -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-5">
+                        <span class="logo-5-main">codenity</span>
+                        <span class="logo-5-sub">.stack</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Minimal Wordmark</h3>
+                <p class="logo-description">Tipografía pura con extensión .stack al estilo código</p>
+            </div>
+
+            <!-- Concept 6: Node Network -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <div class="logo logo-6">
+                        <svg class="logo-6-icon" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
+                            <line class="node-line" x1="27" y1="12" x2="27" y2="42" />
+                            <line class="node-line" x1="27" y1="12" x2="42" y2="27" />
+                            <line class="node-line" x1="27" y1="12" x2="12" y2="27" />
+                            <line class="node-line" x1="27" y1="42" x2="42" y2="27" />
+                            <line class="node-line" x1="27" y1="42" x2="12" y2="27" />
+                            <circle class="node-circle" cx="27" cy="12" r="4" />
+                            <circle class="node-circle" cx="42" cy="27" r="4" />
+                            <circle class="node-circle" cx="27" cy="42" r="4" />
+                            <circle class="node-circle" cx="12" cy="27" r="4" />
+                            <circle class="node-circle" cx="27" cy="27" r="5" />
+                        </svg>
+                        <span class="logo-6-text">Codenity</span>
+                    </div>
+                </div>
+                <h3 class="logo-title">Node Network</h3>
+                <p class="logo-description">Red de nodos conectados representando integración de tecnologías</p>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2 style="margin-bottom: 1rem;">Próximos pasos</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">Elige tu concepto favorito y puedo crear versiones en SVG, PNG y diferentes tamaños</p>
+            <button class="download-btn" onclick="downloadSVG()">Descargar todos como SVG</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadSVG() {
+            alert('¡Dime cuál concepto prefieres y te generaré archivos SVG optimizados para producción!');
+        }
+
+        // Add hover effect to cards
+        document.querySelectorAll('.logo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.logo-title').textContent;
+                console.log('Selected:', title);
+            });
+        });
+    </script>
+</body>
+</html>

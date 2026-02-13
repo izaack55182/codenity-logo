@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Diseño 3 Variaciones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        .selection-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #aaa;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .selection-note strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .logo-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .logo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .logo-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .logo-preview {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-preview svg {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 20px rgba(255,255,255,0.1));
+        }
+
+        .logo-text-container {
+            flex: 1;
+        }
+
+        .logo-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .logo-tagline {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+        }
+
+        .logo-description {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .logo-features {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            padding: 0.4rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .download-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .download-desc {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-card:nth-child(1) { animation-delay: 0.05s; }
+        .logo-card:nth-child(2) { animation-delay: 0.1s; }
+        .logo-card:nth-child(3) { animation-delay: 0.15s; }
+        .logo-card:nth-child(4) { animation-delay: 0.2s; }
+        .logo-card:nth-child(5) { animation-delay: 0.25s; }
+        .logo-card:nth-child(6) { animation-delay: 0.3s; }
+        .logo-card:nth-child(7) { animation-delay: 0.35s; }
+        .logo-card:nth-child(8) { animation-delay: 0.4s; }
+        .logo-card:nth-child(9) { animation-delay: 0.45s; }
+        .logo-card:nth-child(10) { animation-delay: 0.5s; }
+        .logo-card:nth-child(11) { animation-delay: 0.55s; }
+        .logo-card:nth-child(12) { animation-delay: 0.6s; }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .logo-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Codenity Stack</h1>
+            <p class="subtitle">Variaciones del Diseño 3 - Dynamic Slash Wave</p>
+            <div class="selection-note">
+                <strong>✓ Diseño Seleccionado:</strong> Has elegido el estilo de slashes diagonales en cascada. A continuación encontrarás 12 variaciones refinadas de este concepto para tu selección final.
+            </div>
+        </header>
+
+        <div class="grid">
+            
+            <!-- DISEÑO ORIGINAL -->
+            <div class="logo-card">
+                <div class="logo-number">Original</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient1)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Slashes diagonales en cascada creando ritmo visual fluido y dinámico
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Fluido</span>
+                    <span class="feature">Dinámico</span>
+                    <span class="feature">Rítmico</span>
+                </div>
+            </div>
+
+            <!-- Variación 1: Más espaciado -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 01</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 65 15 L 35 45" stroke="url(#gradient-v1)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 55 55 L 25 85" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="60" y1="25" x2="50" y2="35" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Mayor separación entre slashes para un look más aireado y espacioso
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Espacioso</span>
+                    <span class="feature">Aireado</span>
+                    <span class="feature">Limpio</span>
+                </div>
+            </div>
+
+            <!-- Variación 2: Más compacto -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 02</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 58 25 L 32 55" stroke="url(#gradient-v2)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 48 45 L 22 75" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="53" y1="35" x2="43" y2="45" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Versión más compacta y cercana creando mayor densidad visual
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Compacto</span>
+                    <span class="feature">Denso</span>
+                    <span class="feature">Intenso</span>
+                </div>
+            </div>
+
+            <!-- Variación 3: Líneas más gruesas -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 03</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v3)" stroke-width="9" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="9" stroke-linecap="square"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Trazos más gruesos para mayor peso visual y presencia audaz
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Audaz</span>
+                    <span class="feature">Grueso</span>
+                    <span class="feature">Presencia</span>
+                </div>
+            </div>
+
+            <!-- Variación 4: Líneas más delgadas -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 04</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v4)" stroke-width="4" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="4" stroke-linecap="square"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Trazos refinados y delgados para un aspecto más elegante y sutil
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Refinado</span>
+                    <span class="feature">Elegante</span>
+                    <span class="feature">Sutil</span>
+                </div>
+            </div>
+
+            <!-- Variación 5: Conector más largo -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 05</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v5)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="60" y1="25" x2="40" y2="45" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Conector extendido creando mayor cohesión entre las formas
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Conectado</span>
+                    <span class="feature">Cohesivo</span>
+                    <span class="feature">Unificado</span>
+                </div>
+            </div>
+
+            <!-- Variación 6: Sin conector (más minimalista) -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 06</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v6)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Ultra minimalista sin conector, solo las dos formas principales
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Minimalista</span>
+                    <span class="feature">Puro</span>
+                    <span class="feature">Simple</span>
+                </div>
+            </div>
+
+            <!-- Variación 7: Doble conector -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 07</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v7" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v7)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="square"/>
+                        <line x1="45" y1="60" x2="35" y2="70" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Dos conectores creando mayor interacción entre las formas
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Complejo</span>
+                    <span class="feature">Interactivo</span>
+                    <span class="feature">Rico</span>
+                </div>
+            </div>
+
+            <!-- Variación 8: Ángulo más pronunciado -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 08</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v8" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 65 15 L 25 50" stroke="url(#gradient-v8)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 55 50 L 15 85" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="60" y1="25" x2="50" y2="35" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Ángulo más agresivo y pronunciado para mayor impacto visual
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Agresivo</span>
+                    <span class="feature">Impactante</span>
+                    <span class="feature">Pronunciado</span>
+                </div>
+            </div>
+
+            <!-- Variación 9: Ángulo más suave -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 09</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v9" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 55 25 L 35 50" stroke="url(#gradient-v9)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 45 50 L 25 75" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="50" y1="35" x2="42" y2="43" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Ángulo más suave y gentil para un look más calmado y refinado
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Suave</span>
+                    <span class="feature">Calmado</span>
+                    <span class="feature">Refinado</span>
+                </div>
+            </div>
+
+            <!-- Variación 10: Opacidad inversa -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 10</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 60 20 L 30 50" stroke="rgba(255,255,255,1)" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,1)" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Énfasis invertido con el slash inferior como elemento principal
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Invertido</span>
+                    <span class="feature">Único</span>
+                    <span class="feature">Diferente</span>
+                </div>
+            </div>
+
+            <!-- Variación 11: Triple gradiente -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 11</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v11a" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#888;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="gradient-v11b" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:0.7" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:0.7" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v11a)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="url(#gradient-v11b)" stroke-width="6" stroke-linecap="square"/>
+                        <line x1="55" y1="30" x2="45" y2="40" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Gradientes independientes en cada forma para mayor profundidad
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Profundo</span>
+                    <span class="feature">Rico</span>
+                    <span class="feature">Sofisticado</span>
+                </div>
+            </div>
+
+            <!-- Variación 12: Conexión central -->
+            <div class="logo-card">
+                <div class="logo-number">Variación 12</div>
+                <div class="logo-preview">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient-v12" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 20 L 30 50" stroke="url(#gradient-v12)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 50 40 L 40 50" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="square"/>
+                    </svg>
+                    <div class="logo-text-container">
+                        <h2 class="logo-name">Codenity</h2>
+                        <p class="logo-tagline">Development Stack</p>
+                    </div>
+                </div>
+                <div class="logo-description">
+                    Conector en el punto de encuentro central creando balance perfecto
+                </div>
+                <div class="logo-features">
+                    <span class="feature">Balanceado</span>
+                    <span class="feature">Central</span>
+                    <span class="feature">Armónico</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="download-section">
+            <h2 class="download-title">¿Listo para decidir?</h2>
+            <p class="download-desc">Selecciona tu variación favorita y puedo crear archivos en SVG, PNG, o aplicarlo en diferentes contextos</p>
+            <a href="#" class="btn" onclick="return false;">Seleccionar Diseño Final</a>
+        </div>
+    </div>
+
+    <script>
+        // Add click interaction
+        document.querySelectorAll('.logo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.borderColor = 'rgba(255,255,255,0.5)';
+                setTimeout(() => {
+                    this.style.borderColor = 'rgba(255,255,255,0.08)';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

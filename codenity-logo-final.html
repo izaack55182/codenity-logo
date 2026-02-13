@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Logo Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        .logo-showcase {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .logo-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo-icon {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 8px 32px rgba(255,255,255,0.15));
+        }
+
+        .logo-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+            margin: 0;
+        }
+
+        .logo-specs {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .spec {
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.2);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .feature-tag {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-display {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .logo-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .logo-showcase {
+                padding: 2rem;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">✓ Logo Definitivo</div>
+        </header>
+
+        <div class="logo-showcase">
+            <div class="logo-display">
+                <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gradient-final" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 60 20 L 30 50" stroke="url(#gradient-final)" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M 50 40 L 40 50" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="logo-text">
+                    <h1>Codenity</h1>
+                </div>
+            </div>
+
+            <div class="features">
+                <span class="feature-tag">Balanceado</span>
+                <span class="feature-tag">Central</span>
+                <span class="feature-tag">Armónico</span>
+            </div>
+
+            <div class="logo-specs">
+                <div class="spec">
+                    <div class="spec-label">Estilo</div>
+                    <div class="spec-value">Dynamic Slash</div>
+                </div>
+                <div class="spec">
+                    <div class="spec-label">Elementos</div>
+                    <div class="spec-value">3 Líneas</div>
+                </div>
+                <div class="spec">
+                    <div class="spec-label">Conexión</div>
+                    <div class="spec-value">Central</div>
+                </div>
+                <div class="spec">
+                    <div class="spec-label">Acabado</div>
+                    <div class="spec-value">Redondeado</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="#" class="btn btn-primary" onclick="downloadSVG(); return false;">Descargar SVG</a>
+            <a href="#" class="btn btn-secondary" onclick="copyToClipboard(); return false;">Copiar Código</a>
+        </div>
+    </div>
+
+    <script>
+        function downloadSVG() {
+            const svgContent = `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="gradient-final" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#666;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    <path d="M 60 20 L 30 50" stroke="url(#gradient-final)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 50 50 L 20 80" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 50 40 L 40 50" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+            
+            const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'codenity-logo.svg';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyToClipboard() {
+            const svgCode = document.querySelector('.logo-icon').outerHTML;
+            navigator.clipboard.writeText(svgCode).then(() => {
+                alert('¡Código SVG copiado al portapapeles!');
+            });
+        }
+    </script>
+</body>
+</html>

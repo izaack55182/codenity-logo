@@ -1,0 +1,12 @@
+<svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Logo Icon -->
+  <path d="M 60 25 L 30 55" stroke="#000000" stroke-width="6" stroke-linecap="round" opacity="1"/>
+  <path d="M 50 55 L 20 85" stroke="#000000" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 50 45 L 40 55" stroke="#000000" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  
+  <!-- Text: Codenity -->
+  <text x="75" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="52" font-weight="700" fill="#000000" letter-spacing="-0.02em">Codenity</text>
+  
+  <!-- Text: Stack -->
+  <text x="75" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="400" fill="#000000" fill-opacity="0.6" letter-spacing="0.05em">Stack</text>
+</svg>

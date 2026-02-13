@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Variaciones de Tipografía y Layout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Work+Sans:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .title {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+        }
+
+        .variant-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .variant-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .variant-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* Layouts */
+        .layout-horizontal {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .layout-vertical {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .layout-stacked {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+        }
+
+        .text-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: #888;
+            line-height: 1;
+        }
+
+        /* Fuentes */
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .font-outfit { font-family: 'Outfit', sans-serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-sora { font-family: 'Sora', sans-serif; }
+        .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .font-dm-sans { font-family: 'DM Sans', sans-serif; }
+        .font-work-sans { font-family: 'Work Sans', sans-serif; }
+        .font-ibm-plex { font-family: 'IBM Plex Sans', sans-serif; }
+        .font-rubik { font-family: 'Rubik', sans-serif; }
+        .font-lexend { font-family: 'Lexend', sans-serif; }
+
+        .variant-info {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .brand-name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">Codenity Stack</h1>
+            <p class="subtitle">Explora diferentes tipografías y posiciones del logo</p>
+        </header>
+
+        <div class="grid">
+
+            <!-- 1. Inter - Horizontal -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 01 • Inter • Horizontal</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-inter">Codenity Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Una línea, fuente técnica moderna y legible</div>
+            </div>
+
+            <!-- 2. Space Grotesk - Horizontal -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 02 • Space Grotesk • Horizontal</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-space-grotesk">Codenity Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Geométrica y tech, estilo GitHub/Vercel</div>
+            </div>
+
+            <!-- 3. Outfit - Horizontal -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 03 • Outfit • Horizontal</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-outfit">Codenity Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Redondeada y friendly, estilo Stripe</div>
+            </div>
+
+            <!-- 4. Poppins - Horizontal con Stack abajo -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 04 • Poppins • Horizontal + Stack</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-poppins">Codenity</div>
+                        <div class="brand-subtitle font-poppins">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Dos niveles, jerarquía clara estilo Google</div>
+            </div>
+
+            <!-- 5. Sora - Horizontal con Stack abajo -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 05 • Sora • Horizontal + Stack</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-sora">Codenity</div>
+                        <div class="brand-subtitle font-sora">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Futurista y tecnológica, high-tech feel</div>
+            </div>
+
+            <!-- 6. Jakarta - Horizontal con Stack abajo -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 06 • Plus Jakarta Sans • Horizontal + Stack</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-jakarta">Codenity</div>
+                        <div class="brand-subtitle font-jakarta">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Elegant y profesional, estilo Notion</div>
+            </div>
+
+            <!-- 7. Manrope - Vertical centrado -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 07 • Manrope • Vertical Centrado</div>
+                <div class="layout-vertical">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container" style="align-items: center;">
+                        <div class="brand-name font-manrope">Codenity</div>
+                        <div class="brand-subtitle font-manrope">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Compacto y centrado, estilo app icon</div>
+            </div>
+
+            <!-- 8. DM Sans - Vertical centrado -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 08 • DM Sans • Vertical Centrado</div>
+                <div class="layout-vertical">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container" style="align-items: center;">
+                        <div class="brand-name font-dm-sans">Codenity</div>
+                        <div class="brand-subtitle font-dm-sans">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Limpio y minimal, estilo Linear</div>
+            </div>
+
+            <!-- 9. Work Sans - Stacked izquierda -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 09 • Work Sans • Stack Izquierda</div>
+                <div class="layout-stacked">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                            <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                        </svg>
+                        <div class="brand-name font-work-sans">Codenity</div>
+                    </div>
+                    <div class="brand-subtitle font-work-sans" style="margin-left: 68px;">Stack</div>
+                </div>
+                <div class="variant-info">Stack alineado con el texto, modular</div>
+            </div>
+
+            <!-- 10. IBM Plex Sans - Stacked izquierda -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 10 • IBM Plex Sans • Stack Izquierda</div>
+                <div class="layout-stacked">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                            <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                        </svg>
+                        <div class="brand-name font-ibm-plex">Codenity</div>
+                    </div>
+                    <div class="brand-subtitle font-ibm-plex" style="margin-left: 68px;">Stack</div>
+                </div>
+                <div class="variant-info">Técnico y corporativo, estilo IBM</div>
+            </div>
+
+            <!-- 11. Rubik - Horizontal compacto -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 11 • Rubik • Horizontal Compacto</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" style="width: 50px; height: 50px;" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-rubik" style="font-size: 2.2rem;">Codenity</div>
+                        <div class="brand-subtitle font-rubik">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Logo pequeño, muy compacto para headers</div>
+            </div>
+
+            <!-- 12. Lexend - Horizontal compacto -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 12 • Lexend • Horizontal Compacto</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" style="width: 50px; height: 50px;" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-lexend" style="font-size: 2.2rem;">Codenity</div>
+                        <div class="brand-subtitle font-lexend">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Limpio y readable, máxima legibilidad</div>
+            </div>
+
+            <!-- 13. Inter - Una línea todo junto -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 13 • Inter • Todo en Una Línea</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="brand-name font-inter" style="font-size: 2.5rem;">Codenity <span style="font-weight: 400; color: #888;">Stack</span></div>
+                </div>
+                <div class="variant-info">Ultra compacto, "Stack" en weight ligero</div>
+            </div>
+
+            <!-- 14. Space Grotesk - Una línea todo junto -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 14 • Space Grotesk • Todo en Una Línea</div>
+                <div class="layout-horizontal">
+                    <svg class="logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="brand-name font-space-grotesk" style="font-size: 2.5rem;">Codenity <span style="font-weight: 400; color: #888;">Stack</span></div>
+                </div>
+                <div class="variant-info">Tech vibe, contraste de peso en Stack</div>
+            </div>
+
+            <!-- 15. Outfit - Logo grande, texto más pequeño -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 15 • Outfit • Logo Prominente</div>
+                <div class="layout-horizontal" style="gap: 1rem;">
+                    <svg class="logo-icon" style="width: 70px; height: 70px;" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container">
+                        <div class="brand-name font-outfit" style="font-size: 2rem;">Codenity</div>
+                        <div class="brand-subtitle font-outfit" style="font-size: 0.9rem;">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Enfoque en el logo como marca principal</div>
+            </div>
+
+            <!-- 16. Jakarta - Logo grande centrado -->
+            <div class="variant-card">
+                <div class="variant-label">Opción 16 • Jakarta • Centrado Grande</div>
+                <div class="layout-vertical">
+                    <svg class="logo-icon" style="width: 80px; height: 80px;" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M 60 20 L 30 50" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="1"/>
+                        <path d="M 50 50 L 20 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M 50 40 L 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                    <div class="text-container" style="align-items: center;">
+                        <div class="brand-name font-jakarta" style="font-size: 2.8rem;">Codenity</div>
+                        <div class="brand-subtitle font-jakarta" style="font-size: 1.1rem;">Stack</div>
+                    </div>
+                </div>
+                <div class="variant-info">Formato splash screen o landing hero</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.variant-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.borderColor = 'rgba(255,255,255,0.4)';
+                setTimeout(() => {
+                    this.style.borderColor = 'rgba(255,255,255,0.08)';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

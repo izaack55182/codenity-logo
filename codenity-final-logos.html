@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenity Stack - Logos Finales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #0a0a0a;
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #0a0a0a 0%, #434343 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.15rem;
+        }
+
+        .logo-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid #0a0a0a;
+        }
+
+        .variants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0a0a0a, #666);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .logo-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .logo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .logo-card.dark {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .logo-card.dark::before {
+            background: linear-gradient(90deg, white, #999);
+        }
+
+        .logo-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            min-height: 140px;
+            margin-bottom: 2rem;
+        }
+
+        .logo-preview svg {
+            transition: transform 0.3s ease;
+        }
+
+        .logo-card:hover .logo-preview svg {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-text.mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .logo-text.space {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .variant-info {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .logo-card.dark .variant-info {
+            border-top-color: #333;
+        }
+
+        .variant-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .variant-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .logo-card.dark .variant-desc {
+            color: #999;
+        }
+
+        .download-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .download-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .download-desc {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #0a0a0a;
+            border: 2px solid #e5e5e5;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            border-color: #0a0a0a;
+            transform: translateY(-2px);
+        }
+
+        .icon-only-section {
+            margin-top: 3rem;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .icon-item:hover {
+            border-color: #0a0a0a;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .icon-item.dark-icon {
+            background: #0a0a0a;
+            border-color: #0a0a0a;
+        }
+
+        .icon-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .icon-item.dark-icon .icon-label {
+            color: white;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-card {
+            animation: slideInUp 0.6s ease backwards;
+        }
+
+        .logo-section:nth-child(1) .logo-card:nth-child(1) { animation-delay: 0.1s; }
+        .logo-section:nth-child(1) .logo-card:nth-child(2) { animation-delay: 0.2s; }
+        .logo-section:nth-child(2) .logo-card:nth-child(1) { animation-delay: 0.3s; }
+        .logo-section:nth-child(2) .logo-card:nth-child(2) { animation-delay: 0.4s; }
+        .logo-section:nth-child(3) .logo-card:nth-child(1) { animation-delay: 0.5s; }
+        .logo-section:nth-child(3) .logo-card:nth-child(2) { animation-delay: 0.6s; }
+
+        @media (max-width: 768px) {
+            .variants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Codenity Stack</h1>
+            <p class="subtitle">3 conceptos finales para tu logo</p>
+        </header>
+
+        <!-- CODE SLASH -->
+        <div class="logo-section">
+            <h2 class="section-title">1. Code Slash</h2>
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="60" height="60" rx="12" 
+                                  fill="none" stroke="#0a0a0a" stroke-width="5"/>
+                            <line x1="30" y1="55" x2="50" y2="25" 
+                                  stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Inter</div>
+                        <div class="variant-desc">Para fondos claros, tipografía moderna</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="60" height="60" rx="12" 
+                                  fill="none" stroke="white" stroke-width="5"/>
+                            <line x1="30" y1="55" x2="50" y2="25" 
+                                  stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Inter</div>
+                        <div class="variant-desc">Para fondos oscuros, elegante</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="60" height="60" rx="12" 
+                                  fill="none" stroke="#0a0a0a" stroke-width="5"/>
+                            <line x1="30" y1="55" x2="50" y2="25" 
+                                  stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="logo-text mono">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Monospace</div>
+                        <div class="variant-desc">Estilo developer, más técnico</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="60" height="60" rx="12" 
+                                  fill="none" stroke="white" stroke-width="5"/>
+                            <line x1="30" y1="55" x2="50" y2="25" 
+                                  stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="logo-text mono">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Monospace</div>
+                        <div class="variant-desc">Terminal style, dev-focused</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRIANGLE STACK -->
+        <div class="logo-section">
+            <h2 class="section-title">2. Triangle Stack</h2>
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="#0a0a0a"/>
+                            <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="#0a0a0a"/>
+                            <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="#0a0a0a"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Inter</div>
+                        <div class="variant-desc">Limpio y moderno</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="white"/>
+                            <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="white"/>
+                            <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="white"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Inter</div>
+                        <div class="variant-desc">Contraste fuerte</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="#0a0a0a"/>
+                            <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="#0a0a0a"/>
+                            <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="#0a0a0a"/>
+                        </svg>
+                        <span class="logo-text space">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Space Mono</div>
+                        <div class="variant-desc">Retro-tech aesthetic</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="white"/>
+                            <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="white"/>
+                            <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="white"/>
+                        </svg>
+                        <span class="logo-text space">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Space Mono</div>
+                        <div class="variant-desc">Bold y distinctive</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABSTRACT CN -->
+        <div class="logo-section">
+            <h2 class="section-title">3. Abstract CN</h2>
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                                  fill="none" stroke="#0a0a0a" stroke-width="8" 
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Inter</div>
+                        <div class="variant-desc">Ultra minimalista</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                                  fill="none" stroke="white" stroke-width="8" 
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="logo-text">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Inter</div>
+                        <div class="variant-desc">Simple y memorable</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="variants-grid">
+                <div class="logo-card">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                                  fill="none" stroke="#0a0a0a" stroke-width="8" 
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="logo-text mono">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Light - Monospace</div>
+                        <div class="variant-desc">Código + identidad</div>
+                    </div>
+                </div>
+
+                <div class="logo-card dark">
+                    <div class="logo-preview">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                                  fill="none" stroke="white" stroke-width="8" 
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="logo-text mono">Codenity</span>
+                    </div>
+                    <div class="variant-info">
+                        <div class="variant-name">Dark - Monospace</div>
+                        <div class="variant-desc">Developer first</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ICON ONLY SECTION -->
+        <div class="icon-only-section">
+            <h2 class="section-title">Solo íconos (para favicon, app icons, etc.)</h2>
+            <div class="icon-grid">
+                <div class="icon-item">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="60" height="60" rx="12" 
+                              fill="none" stroke="#0a0a0a" stroke-width="5"/>
+                        <line x1="30" y1="55" x2="50" y2="25" 
+                              stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="icon-label">Code Slash Light</div>
+                </div>
+
+                <div class="icon-item dark-icon">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="60" height="60" rx="12" 
+                              fill="none" stroke="white" stroke-width="5"/>
+                        <line x1="30" y1="55" x2="50" y2="25" 
+                              stroke="white" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="icon-label">Code Slash Dark</div>
+                </div>
+
+                <div class="icon-item">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="#0a0a0a"/>
+                        <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="#0a0a0a"/>
+                        <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="#0a0a0a"/>
+                    </svg>
+                    <div class="icon-label">Triangle Stack Light</div>
+                </div>
+
+                <div class="icon-item dark-icon">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40 15 L 57.5 35 L 40 35 Z" fill="white"/>
+                        <path d="M 22.5 35 L 40 55 L 40 35 Z" fill="white"/>
+                        <path d="M 40 35 L 57.5 55 L 57.5 35 Z" fill="white"/>
+                    </svg>
+                    <div class="icon-label">Triangle Stack Dark</div>
+                </div>
+
+                <div class="icon-item">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                              fill="none" stroke="#0a0a0a" stroke-width="8" 
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="icon-label">Abstract CN Light</div>
+                </div>
+
+                <div class="icon-item dark-icon">
+                    <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 20 15 L 20 65 M 20 40 L 60 15 L 60 65" 
+                              fill="none" stroke="white" stroke-width="8" 
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="icon-label">Abstract CN Dark</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOWNLOAD SECTION -->
+        <div class="download-section">
+            <h2 class="download-title">¿Listo para exportar?</h2>
+            <p class="download-desc">Selecciona tu favorito y te lo preparo en todos los formatos que necesites</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="exportAll()">
+                    Exportar todo en SVG
+                </button>
+                <button class="btn btn-secondary" onclick="selectOne()">
+                    Elegir uno específico
+                </button>
+                <button class="btn btn-secondary" onclick="getFavicons()">
+                    Pack de favicons
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function exportAll() {
+            alert('¡Perfecto! Voy a crear:\n\n• 3 logos completos en SVG\n• 6 íconos individuales\n• Versiones light/dark de cada uno\n• Archivos optimizados para web\n\n¿Te gustaría que incluya también versiones en color?');
+        }
+
+        function selectOne() {
+            alert('¡Genial! Dime cuál es tu favorito:\n\n1. Code Slash\n2. Triangle Stack\n3. Abstract CN\n\nY con qué tipografía (Inter, Monospace o Space Mono)');
+        }
+
+        function getFavicons() {
+            alert('Voy a crear un pack completo de favicons:\n\n• favicon.ico (16x16, 32x32, 48x48)\n• apple-touch-icon.png (180x180)\n• favicon-32x32.png\n• favicon-16x16.png\n• android-chrome-192x192.png\n• android-chrome-512x512.png\n\n¿Con cuál ícono? Code Slash, Triangle Stack o Abstract CN?');
+        }
+
+        // Add selection highlighting
+        document.querySelectorAll('.logo-card, .icon-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
